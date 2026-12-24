@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>PDF Form Studio</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Header -->
+  <header class="app-header">
+    <div class="brand">
+      <div class="brand-mark">PF</div>
+      <div>
+        <div class="brand-title">PDF Form Studio</div>
+        <div class="brand-sub">AI Template & Batch Cards</div>
+      </div>
+    </div>
+
+    <nav class="wizard-steps">
+      <button class="step-btn active" data-step="1"><span class="step-num">1</span>Templates & OCR</button>
+      <button class="step-btn" data-step="2"><span class="step-num">2</span>Data & Mapping</button>
+      <button class="step-btn" data-step="3"><span class="step-num">3</span>Rules & Styling</button>
+      <button class="step-btn" data-step="4"><span class="step-num">4</span>PDF Kit & Export</button>
+    </nav>
+
+    <div class="header-actions">
+      <button id="btn-save-template-global" class="btn btn-secondary btn-sm">Save Template</button>
+      <button id="btn-quick-generate" class="btn btn-success btn-sm">Generate PDF</button>
+    </div>
+  </header>
+
+  <!-- Active Context Strip -->
+  <div class="context-strip">
+    <div class="context-items">
+      <span class="ctx-pill">Template: <strong id="ctx-template-name">Tej Gyan 8-Card Grid</strong></span>
+      <span class="ctx-pill">Data: <strong id="ctx-data-name">Sample CSV (16 rows)</strong></span>
+      <span class="ctx-pill" id="ctx-unsaved-pill" style="display:none; color:#fbbf24;">● Unsaved template edits</span>
+    </div>
+    <div class="context-items">
+      <span id="ctx-status-text">Ready</span>
+    </div>
+  </div>
+
+  <!-- Main Workspace -->
+  <main>
+    <!-- STEP 1: Templates & AI OCR Designer -->
+    <section id="step-1" class="panel active">
+      <div id="templates-list-view" style="display:flex; flex-direction:column; gap:16px;">
+        <div class="card">
+          <div class="card-header" style="margin-bottom:6px;">
+            <h2>Saved Templates</h2>
+            <div style="display:flex; gap:8px;">
+              <button id="btn-open-designer-current" class="btn btn-secondary btn-sm">Edit Active Template Layout</button>
+              <button id="btn-upload-template" class="btn btn-sm">+ Upload & AI Scan Template</button>
+            </div>
+          </div>
+          <p class="muted">Select a saved template or upload any blank PDF / image to auto-detect its card grid, underlines, and field labels using offline AI OCR (with optional Gemini Vision).</p>
+        </div>
+
+        <div id="template-dropzone" class="dropzone">
+          <div class="dz-title">Drop a PDF or Image Template Here</div>
+          <div class="muted">Supports PDF, PNG, JPG, WEBP — automatically detects 1×1, 2×2, 4×2 grids and underlines</div>
+        </div>
+
+        <div id="templates-grid" class="template-grid"></div>
+      </div>
+
+      <!-- Interactive OCR Template Designer View (toggled when uploading or editing a template) -->
+      <div id="template-designer-view" class="split-pane" style="display:none; margin:-18px -20px; border-top:1px solid var(--border);">
+        <div class="pane-left">
+          <div class="pane-toolbar">
+            <strong id="designer-title">Template Designer</strong>
+            <button id="btn-close-designer" class="btn btn-secondary btn-sm">← Back</button>
+          </div>
+          <div class="pane-left-scroll">
+            <div class="field-grid">
+              <label class="ctrl-label">Template Name
+                <input id="des-name" type="text" placeholder="My Custom Card">
+              </label>
+              <label class="ctrl-label">OCR Engine
+                <input id="des-engine-badge" type="text" readonly>
+              </label>
+            </div>
+
+            <div class="field-grid-4">
+              <label class="ctrl-label">Rows
+                <input id="des-rows" type="number" min="1" max="8" value="4">
+              </label>
+              <label class="ctrl-label">Cols
+                <input id="des-cols" type="number" min="1" max="4" value="2">
+              </label>
+              <label class="ctrl-label">Page W (pt)
+                <input id="des-page-w" type="number" step="0.1" value="595.28">
+              </label>
+              <label class="ctrl-label">Page H (pt)
+                <input id="des-page-h" type="number" step="0.1" value="841.89">
+              </label>
+            </div>
+
+            <label class="ctrl-label">Optional Gemini Vision API Key (blank template scan only)
+              <div style="display:flex; gap:6px;">
+                <input id="des-gemini-key" type="password" placeholder="AIza... (optional)" style="flex:1;">
+                <button id="btn-rescan-ocr" class="btn btn-secondary btn-sm">Re-scan OCR</button>
+              </div>
+            </label>
+
+            <div style="display:flex; align-items:center; justify-content:space-between; margin-top:4px;">
+              <h3>Detected & Editable Fields</h3>
+              <button id="btn-add-field" class="btn btn-secondary btn-sm">+ Add Field</button>
+            </div>
+            <p class="muted">Drag boxes on the canvas to move, pull the corner handle to resize, or edit coordinates below.</p>
+            <div id="designer-fields-list" style="display:flex; flex-direction:column; gap:8px;"></div>
+          </div>
+          <div style="padding:12px 16px; border-top:1px solid var(--border); display:flex; gap:8px;">
+            <button id="btn-save-designed-template" class="btn btn-success" style="flex:1;">Save Template Profile</button>
+          </div>
+        </div>
+
+        <div class="pane-right">
+          <div class="pane-toolbar">
+            <span class="muted">Click & drag field boxes on Card 1 (top-left slot). Dashed amber boxes need review.</span>
+            <span id="designer-coords-readout" class="badge">Ready</span>
+          </div>
+          <div class="canvas-stage">
+            <div id="designer-wrapper" class="designer-wrapper">
+              <img id="designer-card-img" alt="Template Card Preview">
+              <div id="designer-overlay"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- STEP 2: Data Import & AI Smart Mapping -->
+    <section id="step-2" class="panel">
+      <div class="card">
+        <div class="card-header" style="margin-bottom:8px;">
+          <h2>Import Participant Data</h2>
+          <div style="display:flex; gap:8px;">
+            <button id="btn-load-sample-data" class="btn btn-secondary btn-sm">Load Sample (16)</button>
+            <button id="btn-choose-data-file" class="btn btn-sm">Choose CSV / Excel / Numbers</button>
+          </div>
+        </div>
+        <div id="data-dropzone" class="dropzone" style="padding:14px;">
+          <div class="dz-title">Drop .csv, .xlsx, .xlsm, or .numbers file here</div>
+          <div class="muted">Apple Numbers archives (even saved with .xlsx extension) load automatically</div>
+        </div>
+      </div>
+
+      <div id="unmatched-alert" class="alert-banner alert-warning" style="display:none;"></div>
+
+      <div class="card">
+        <div class="card-header">
+          <h2>AI Smart Field Mapping</h2>
+          <button id="btn-auto-map" class="btn btn-secondary btn-sm">Auto-Match Columns</button>
+        </div>
+        <div id="mapping-grid" class="mapping-grid"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <h2>Data Records (<span id="data-count">0</span> total)</h2>
+          <span class="muted">Double-click or click any cell to edit values directly before generating</span>
+        </div>
+        <div class="table-toolbar">
+          <input id="data-search" type="search" placeholder="Search name, number, zone..." style="width:240px;">
+          <select id="data-filter-batch">
+            <option value="">All Batches</option>
+          </select>
+          <select id="data-page-size">
+            <option value="25">25 rows / page</option>
+            <option value="50">50 rows / page</option>
+            <option value="100">100 rows / page</option>
+          </select>
+        </div>
+        <div class="data-table-wrap">
+          <table>
+            <thead><tr id="table-headers"></tr></thead>
+            <tbody id="table-body"></tbody>
+          </table>
+        </div>
+        <div class="table-footer">
+          <span id="table-page-info">Showing 0–0 of 0</span>
+          <div style="display:flex; gap:6px;">
+            <button id="btn-table-prev" class="btn btn-secondary btn-sm">◀ Prev</button>
+            <button id="btn-table-next" class="btn btn-secondary btn-sm">Next ▶</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- STEP 3: Live Rules, Typography & Template Styling -->
+    <section id="step-3" class="panel no-pad">
+      <div class="split-pane">
+        <div class="pane-left">
+          <div class="tabs">
+            <button class="tab-btn active" data-style-tab="typography">Typography & Layout</button>
+            <button class="tab-btn" data-style-tab="rules">Batch Rules (<span id="rules-count">17</span>)</button>
+            <button class="tab-btn" data-style-tab="labels">Labels & Margins</button>
+          </div>
+
+          <div class="pane-left-scroll">
+            <!-- Tab: Typography -->
+            <div id="tab-typography" class="tab-content active">
+              <div class="toggle-row">
+                <span>White background for all cards <span class="muted">(colored paper print)</span></span>
+                <input id="opt-force-white" type="checkbox">
+              </div>
+              <div class="toggle-row">
+                <span>Show card border / cutting line</span>
+                <input id="opt-show-border" type="checkbox" checked>
+              </div>
+              <div class="toggle-row">
+                <span>Start new page for each batch <span class="muted">(off = fill all cards per page)</span></span>
+                <input id="opt-group-by-batch" type="checkbox" checked>
+              </div>
+              <div id="typography-fields-container" style="display:flex; flex-direction:column; gap:10px;"></div>
+            </div>
+
+            <!-- Tab: Rules -->
+            <div id="tab-rules" class="tab-content">
+              <div style="display:flex; gap:8px; justify-content:space-between; align-items:center;">
+                <span class="muted">Edit batch colors, symbols, or match keywords.</span>
+                <div style="display:flex; gap:6px;">
+                  <button id="btn-upload-symbol" class="btn btn-secondary btn-sm">+ Symbol</button>
+                  <button id="btn-add-rule" class="btn btn-sm">+ Rule</button>
+                </div>
+              </div>
+              <div id="rules-editor-list" style="display:flex; flex-direction:column; gap:8px;"></div>
+            </div>
+
+            <!-- Tab: Labels & Margins -->
+            <div id="tab-labels" class="tab-content">
+              <h3>Safe Print Margins (pt) — 1 mm ≈ 2.84 pt</h3>
+              <div class="field-grid-4">
+                <label class="ctrl-label">Top
+                  <input id="margin-top" type="number" step="1" min="0" max="100">
+                </label>
+                <label class="ctrl-label">Bottom
+                  <input id="margin-bottom" type="number" step="1" min="0" max="120">
+                </label>
+                <label class="ctrl-label">Left
+                  <input id="margin-left" type="number" step="1" min="0" max="100">
+                </label>
+                <label class="ctrl-label">Right
+                  <input id="margin-right" type="number" step="1" min="0" max="100">
+                </label>
+              </div>
+              <p class="muted" id="margins-mm-hint"></p>
+
+              <div class="toggle-row">
+                <span>Show printed labels (Khoji No. / Zone / Name)</span>
+                <input id="opt-show-labels" type="checkbox" checked>
+              </div>
+              <div class="toggle-row">
+                <span>Show field underlines</span>
+                <input id="opt-show-underlines" type="checkbox" checked>
+              </div>
+              <div class="toggle-row">
+                <span>Show batch symbols</span>
+                <input id="opt-show-symbol" type="checkbox" checked>
+              </div>
+              <div class="toggle-row">
+                <span>Show brand logo</span>
+                <input id="opt-show-logo" type="checkbox" checked>
+              </div>
+
+              <h3>Editable Static Card Labels</h3>
+              <div id="static-labels-list" style="display:flex; flex-direction:column; gap:6px;"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="pane-right">
+          <div class="pane-toolbar">
+            <div style="display:flex; align-items:center; gap:8px;">
+              <strong>Live Card Preview</strong>
+              <select id="live-preview-batch-select" style="max-width:190px;"></select>
+            </div>
+            <button id="btn-save-style-profile" class="btn btn-secondary btn-sm">Save Changes to Template</button>
+          </div>
+          <div class="canvas-stage">
+            <img id="live-single-card-img" class="preview-card-img" alt="Live Single Card Preview">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- STEP 4: Built-In PDF Kit & Export -->
+    <section id="step-4" class="panel no-pad">
+      <div class="pane-toolbar">
+        <div style="display:flex; align-items:center; gap:8px;">
+          <div class="segmented">
+            <button id="view-mode-interactive" class="active">Interactive Cards</button>
+            <button id="view-mode-native">Native PDF Viewer</button>
+          </div>
+          <div id="pdf-nav-controls" style="display:flex; align-items:center; gap:6px; margin-left:8px;">
+            <button id="btn-prev-page" class="btn btn-secondary btn-sm btn-icon">◀</button>
+            <input id="pdf-page-input" type="number" min="1" value="1" style="width:54px; text-align:center;">
+            <span id="page-total-label" class="muted">/ 0</span>
+            <button id="btn-next-page" class="btn btn-secondary btn-sm btn-icon">▶</button>
+            <select id="pdf-zoom-select" style="width:82px; margin-left:6px;">
+              <option value="fit">Fit</option>
+              <option value="0.75">75%</option>
+              <option value="1">100%</option>
+              <option value="1.25">125%</option>
+              <option value="1.5">150%</option>
+            </select>
+          </div>
+        </div>
+
+        <div style="display:flex; align-items:center; gap:6px;">
+          <button id="btn-run-generate" class="btn btn-success btn-sm">Regenerate PDF</button>
+          <button id="btn-save-pdf-as" class="btn btn-sm">Save PDF As…</button>
+          <button id="btn-print-pdf" class="btn btn-secondary btn-sm">Print</button>
+          <button id="btn-show-in-folder" class="btn btn-secondary btn-sm">Show in Finder</button>
+        </div>
+      </div>
+
+      <div class="pdf-kit-layout">
+        <!-- Left Batch / Pages Rail -->
+        <aside class="batch-rail">
+          <div style="padding:10px 12px; border-bottom:1px solid var(--border); display:flex; flex-direction:column; gap:8px;">
+            <strong style="font-size:12px;">Pages by Batch</strong>
+            <div style="display:flex; gap:6px;">
+              <input id="export-range-input" type="text" placeholder="Range: 1-5, 8" style="flex:1; font-size:11.5px;">
+              <button id="btn-export-range" class="btn btn-secondary btn-sm">Export</button>
+            </div>
+          </div>
+          <div id="batch-rail-list" class="batch-rail-scroll"></div>
+        </aside>
+
+        <!-- Center PDF Viewport -->
+        <div class="pane-right">
+          <div id="pdf-interactive-stage" class="canvas-stage">
+            <div id="pdf-empty-state" class="empty-state">
+              <div style="font-size:28px;">📄</div>
+              <div><strong>No PDF generated yet</strong></div>
+              <div class="muted">Click <strong>Generate PDF</strong> to render print-ready cards with your current template and rules.</div>
+            </div>
+            <div id="pdf-page-wrap" class="pdf-page-wrap" style="display:none;">
+              <img id="pdf-page-img" alt="Rendered PDF Page">
+              <div id="pdf-hotspots"></div>
+            </div>
+          </div>
+          <iframe id="pdf-native-frame" class="pdf-embed" style="display:none;"></iframe>
+        </div>
+
+        <!-- Right Click-a-Card Override Drawer -->
+        <aside id="card-override-drawer" class="override-drawer" style="display:none;">
+          <div style="display:flex; align-items:center; justify-content:space-between;">
+            <strong>Edit Card Value</strong>
+            <button id="btn-close-drawer" class="btn btn-secondary btn-sm btn-icon">✕</button>
+          </div>
+          <p class="muted" id="drawer-slot-label">Page 1, Slot 1</p>
+          <div id="drawer-fields" style="display:flex; flex-direction:column; gap:10px;"></div>
+          <label class="ctrl-label">Batch Category
+            <select id="drawer-batch-select"></select>
+          </label>
+          <button id="btn-apply-card-edit" class="btn btn-success btn-sm" style="margin-top:6px;">Apply & Regenerate PDF</button>
+          <button id="btn-edit-template-from-drawer" class="btn btn-secondary btn-sm">Adjust Template Styling</button>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <!-- Wizard Footer -->
+  <footer class="app-footer">
+    <button id="btn-wizard-prev" class="btn btn-secondary btn-sm">← Previous</button>
+    <span id="footer-hint" class="muted">Step 1 of 4 — Pick a template or upload a PDF/image for OCR scanning</span>
+    <button id="btn-wizard-next" class="btn btn-sm">Next Step →</button>
+  </footer>
+
+  <!-- Toasts -->
+  <div id="toast-container" class="toast-container"></div>
+
+  <!-- Progress Modal -->
+  <div id="progress-modal" class="modal-backdrop">
+    <div class="modal-box">
+      <strong id="progress-title">Generating PDF…</strong>
+      <div class="progress-track"><div id="progress-fill" class="progress-fill"></div></div>
+      <span id="progress-msg" class="muted">Preparing records…</span>
+    </div>
+  </div>
+
+  <script src="designer.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

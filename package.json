@@ -1,0 +1,15 @@
+{
+  "name": "pdf-form-studio",
+  "version": "1.0.0",
+  "description": "Multi-Form PDF Automated Segmentation, Data Mapping & Dynamic Styling Studio",
+  "main": "app/main.js",
+  "scripts": {
+    "start": "env -u ELECTRON_RUN_AS_NODE ./node_modules/electron/dist/Electron.app/Contents/MacOS/Electron .",
+    "test-backend": "venv/bin/python backend/cli_ipc.py '{\"command\": \"ping\"}'"
+  },
+  "author": "Antigravity",
+  "license": "MIT",
+  "devDependencies": {
+    "electron": "^33.2.1"
+  }
+}

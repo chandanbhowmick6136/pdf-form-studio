@@ -1,0 +1,281 @@
+{
+  "profile_id": "tej_gyan_8_up_default",
+  "name": "Tej Gyan 8-Card Grid (Official)",
+  "description": "A4 4x2 grid with colorful logo, 17 dynamic batch styles & symbols, 4-digit Khoji No., Zone, and full-width Khoji Name.",
+  "mode": "programmatic",
+  "is_builtin": true,
+  "page": {
+    "width": 595.28,
+    "height": 841.89,
+    "margins": {
+      "top": 18.0,
+      "bottom": 52.0,
+      "left": 14.0,
+      "right": 14.0
+    }
+  },
+  "grid": {
+    "rows": 4,
+    "cols": 2,
+    "card_width": 297.64,
+    "card_height": 210.47,
+    "border_width": 0.6
+  },
+  "background": {
+    "source_file": null,
+    "source_page": 0,
+    "force_white": false,
+    "show_labels": true,
+    "show_underlines": true,
+    "show_symbol": true,
+    "show_logo": true
+  },
+  "logo": {
+    "asset": "logo_colorful_tight.png",
+    "rect": [18.0, 14.0, 64.0, 57.0],
+    "large_rect": [95.0, 12.0, 205.0, 120.0]
+  },
+  "symbol_zone": {
+    "rect": [84.0, 10.0, 276.0, 124.0]
+  },
+  "static_labels": [
+    {
+      "id": "lbl_khoji_no_1",
+      "text": "Khoji",
+      "x": 20.0,
+      "y": 144.0,
+      "fontsize": 10.5,
+      "bold": false
+    },
+    {
+      "id": "lbl_khoji_no_2",
+      "text": "No.",
+      "x": 22.0,
+      "y": 156.5,
+      "fontsize": 10.5,
+      "bold": false
+    },
+    {
+      "id": "lbl_zone",
+      "text": "Zone",
+      "x": 132.0,
+      "y": 156.5,
+      "fontsize": 10.5,
+      "bold": false
+    },
+    {
+      "id": "lbl_khoji_name_1",
+      "text": "Khoji",
+      "x": 20.0,
+      "y": 184.5,
+      "fontsize": 10.5,
+      "bold": false
+    },
+    {
+      "id": "lbl_khoji_name_2",
+      "text": "Name",
+      "x": 20.0,
+      "y": 197.0,
+      "fontsize": 10.5,
+      "bold": false
+    }
+  ],
+  "fields": [
+    {
+      "id": "khoji_no",
+      "label": "Khoji No.",
+      "aliases": ["Khoji_No", "khoji_no", "Khoji No", "number", "no", "id"],
+      "start_x": 50.0,
+      "baseline_y": 154.0,
+      "max_width": 70.0,
+      "underline": [48.0, 158.0, 122.0],
+      "fontsize": 25.0,
+      "min_fontsize": 7.5,
+      "allow_wrap": false,
+      "bold": true,
+      "border_width": 0.006,
+      "capitalize": true,
+      "align": "center",
+      "min_digits": 4,
+      "extend_underline": false
+    },
+    {
+      "id": "zone",
+      "label": "Zone",
+      "aliases": ["Zone", "zone", "Tejasthan", "tejasthan", "location", "center"],
+      "start_x": 165.0,
+      "baseline_y": 154.0,
+      "max_width": 113.0,
+      "underline": [162.0, 158.0, 280.0],
+      "fontsize": 16.0,
+      "min_fontsize": 7.0,
+      "allow_wrap": true,
+      "bold": true,
+      "border_width": 0.002,
+      "capitalize": true,
+      "align": "left",
+      "min_digits": 0,
+      "extend_underline": true
+    },
+    {
+      "id": "khoji_name",
+      "label": "Khoji Name",
+      "aliases": ["Khoji_Name", "khoji_name", "Khoji Name", "name", "seeker"],
+      "start_x": 59.0,
+      "baseline_y": 194.5,
+      "max_width": 219.0,
+      "underline": [56.0, 198.5, 280.0],
+      "fontsize": 16.0,
+      "min_fontsize": 7.0,
+      "allow_wrap": true,
+      "bold": true,
+      "border_width": 0.002,
+      "capitalize": true,
+      "align": "center",
+      "min_digits": 0,
+      "extend_underline": true
+    }
+  ],
+  "batch_field": "category",
+  "batch_rules": [
+    {
+      "key": "blue_hook",
+      "name": "Blue Hook",
+      "match_values": ["Blue Hook"],
+      "color": "#4FB8BD",
+      "symbol_file": "sunrise_7v.png",
+      "is_dark": false
+    },
+    {
+      "key": "orange_triangle",
+      "name": "Orange Triangle",
+      "match_values": ["Orange Tringle", "Orange Triangle"],
+      "color": "#FCB84D",
+      "symbol_file": "mountain_7v.png",
+      "is_dark": false
+    },
+    {
+      "key": "yellow_wave",
+      "name": "Yellow Wave",
+      "match_values": ["Yellow Wave"],
+      "color": "#F2EB73",
+      "symbol_file": "waves_7v.png",
+      "is_dark": false
+    },
+    {
+      "key": "black_knot",
+      "name": "Black Knot",
+      "match_values": ["Black Knot"],
+      "color": "#323538",
+      "symbol_file": "ankh_cross_7v.png",
+      "white_symbol_file": "ankh_cross_white_7v.png",
+      "is_dark": true
+    },
+    {
+      "key": "light_yellow_football",
+      "name": "Light Yellow Football",
+      "match_values": ["Light Yellow Football"],
+      "color": "#E6E6BD",
+      "symbol_file": "football_7v.png",
+      "is_dark": false
+    },
+    {
+      "key": "dark_pink_wave",
+      "name": "Dark Pink Wave",
+      "match_values": ["Dark Pink Wave", "dark pink Wave"],
+      "color": "#FC7ABA",
+      "symbol_file": "waves_7v.png",
+      "is_dark": false
+    },
+    {
+      "key": "dark_green_football",
+      "name": "Dark Green Football",
+      "match_values": ["Dark Green Football"],
+      "color": "#57D173",
+      "symbol_file": "football_7v.png",
+      "is_dark": false
+    },
+    {
+      "key": "khaki_square",
+      "name": "Khaki Square",
+      "match_values": ["Khaki Square"],
+      "color": "#CCB38F",
+      "symbol_file": "arch_gate_7v.png",
+      "is_dark": false
+    },
+    {
+      "key": "digital_football",
+      "name": "Digital Football",
+      "match_values": ["Digital Football"],
+      "color": "#D9F0FA",
+      "bg_image": "digital_rainbow_bg.png",
+      "symbol_file": "football_7v.png",
+      "is_dark": false
+    },
+    {
+      "key": "light_green_loop",
+      "name": "Light Green Loop",
+      "match_values": ["Light Green Loop"],
+      "color": "#BAE357",
+      "symbol_file": "double_arc_7v.png",
+      "is_dark": false
+    },
+    {
+      "key": "red_hook",
+      "name": "Red Hook",
+      "match_values": ["Red Hook"],
+      "color": "#EB5C5C",
+      "symbol_file": "sunrise_7v.png",
+      "is_dark": false
+    },
+    {
+      "key": "black_logo",
+      "name": "Black Logo",
+      "match_values": ["Black Logo"],
+      "color": "#323538",
+      "symbol_file": "",
+      "symbol_is_logo": true,
+      "is_dark": true
+    },
+    {
+      "key": "light_pink_knot",
+      "name": "Light Pink Knot",
+      "match_values": ["Light Pink Knot", "Light Pink knot"],
+      "color": "#F5D1E3",
+      "symbol_file": "ankh_cross_7v.png",
+      "is_dark": false
+    },
+    {
+      "key": "brown_triangle",
+      "name": "Brown Triangle",
+      "match_values": ["Brown Tringle", "Brown Triangle"],
+      "color": "#D9825E",
+      "symbol_file": "mountain_7v.png",
+      "is_dark": false
+    },
+    {
+      "key": "purple_loop",
+      "name": "Purple Loop",
+      "match_values": ["Purple Loop"],
+      "color": "#A373CC",
+      "symbol_file": "double_arc_7v.png",
+      "is_dark": false
+    },
+    {
+      "key": "light_blue_square",
+      "name": "Light Blue Square",
+      "match_values": ["Light Blue Square"],
+      "color": "#70DEEB",
+      "symbol_file": "arch_gate_7v.png",
+      "is_dark": false
+    },
+    {
+      "key": "sky_blue_square",
+      "name": "Sky Blue Square",
+      "match_values": ["Sky Blue Square", "Sky Bhue Square"],
+      "color": "#CCEBEB",
+      "symbol_file": "arch_gate_7v.png",
+      "is_dark": false
+    }
+  ]
+}

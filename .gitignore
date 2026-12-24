@@ -1,0 +1,17 @@
+# Dependencies
+node_modules/
+venv/
+.venv/
+
+# Python cache
+__pycache__/
+*.py[cod]
+
+# Generated PDFs, previews, manifests & logs
+backend/output/
+
+# OS / Editor files
+.DS_Store
+Thumbs.db
+*.log
+.env
